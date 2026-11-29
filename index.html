@@ -1,34 +1,33 @@
 <!DOCTYPE html>
 <!--
   ============================================================
-  L24 GLOBAL · JORGE — Strategic Video Producer & Creative Strategist
-  Single-page portfolio · Tailwind (CDN) + vanilla JS
-
-  LOGO: L24 Global logo is embedded below as a data URI (nav, footer, favicon).
-        To swap it, replace the src of the two <img> tags + the favicon href
-        with a file path (e.g. src="logo.png" — an SVG or 2x PNG stays sharpest).
+  L24 GLOBAL — Strategic Video Production & Creative Positioning
+  www.l24global.com · Single page · Tailwind (CDN) + vanilla JS
 
   PLACEHOLDERS — search this file for "PLACEHOLDER" to find each one:
-    1. Brand name / full name ...... set to "L24 Global" (<title>, footer, I18N meta.title)
-    2. Video embed URLs ............ 3 x <iframe src=""> in #work
-    3. Phone number ................ tel:+1XXXXXXXXXX
-       Email address ............... mailto:youremail@domain.com
+    1. LOGO .............. embedded as a data URI (nav, footer, favicon).
+                           To use a file instead, set src="logo.png".
+    2. VIDEO EMBED URLs .. 3 x <iframe src=""> in #work
+    3. FOUNDER PORTRAIT .. <img> in #about (currently a grey frame)
+    4. PHONE ............. tel:+1XXXXXXXXXX
+    5. EMAIL ............. mailto:contact@l24global.com
 
-  Copy for both languages lives in the I18N object near the bottom.
+  All EN / ES copy lives in the I18N dictionary at the bottom.
   ============================================================
 -->
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- PLACEHOLDER: brand name -->
   <title>L24 Global — Strategic Video Production · Gainesville, FL</title>
-  <meta name="description" content="Strategic video production and creative positioning for local businesses in Gainesville, FL." />
+  <meta name="description" content="L24 Global is a Gainesville, Florida studio for strategic video production and creative positioning, founded by filmmaker and strategist Jorge Lavoy." />
   <meta name="theme-color" content="#FAFAFA" />
-  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
   <meta property="og:title" content="L24 Global — Strategic Video Production · Gainesville, FL" />
-  <meta property="og:description" content="Turning great brands and spaces into clear, high-impact visuals that attract better clients." />
+  <meta property="og:description" content="Clear, high-impact visuals that elevate perception and attract better clients." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.l24global.com/" />
+  <!-- PLACEHOLDER: LOGO (favicon) -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,10 +45,10 @@
             paper: '#FAFAFA',   // background
             ink: '#111111',     // primary text
             muted: '#555555',   // secondary text
-            line: '#E4E4E4',    // hairlines / borders
-            accent: '#111111',  // logo black — buttons
-            accentHover: '#2B2B2B',
-            brand: '#FFFF0B'    // L24 yellow — used sparingly
+            line: '#E5E5E5',    // hairline borders
+            accent: '#18181B',  // buttons / key CTAs
+            accentHover: '#2E2E33',
+            brand: '#FFFF0B'    // L24 logo yellow — tiny accents only
           },
           maxWidth: { site: '72rem' }
         }
@@ -62,12 +61,13 @@
     body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     section[id] { scroll-margin-top: 4.5rem; } /* offset for sticky nav */
 
-    /* Video frame: placeholder shows until an embed URL is added */
+    /* Video frames: grey placeholder shows until an embed URL is added */
     .video-frame iframe[src=""] { display: none; }
+    /* Portrait frame: placeholder shows until a src is added */
+    .portrait-frame img[src=""] { display: none; }
 
-    /* L24 yellow, used as a quiet accent */
     ::selection { background: #FFFF0B; color: #111111; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #111111; outline-offset: 3px; box-shadow: 0 0 0 6px #FFFF0B; border-radius: 4px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #111111; outline-offset: 3px; border-radius: 4px; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -79,65 +79,96 @@
 <body class="bg-paper text-ink font-sans">
 
   <!-- ===================== NAVBAR ===================== -->
-  <header class="sticky top-0 z-50 bg-paper/85 backdrop-blur border-b border-line/70">
+  <header class="sticky top-0 z-50 bg-paper/90 backdrop-blur border-b border-line">
     <nav class="max-w-site mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-      <!-- PLACEHOLDER: brand name -->
-      <a href="#top" class="shrink-0" aria-label="L24 Global — home">
-        <img src="data:image/png;base64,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" alt="L24 Global" width="377" height="216" class="h-8 sm:h-9 w-auto" />
+      <a href="#top" class="shrink-0 flex items-center" aria-label="L24 Global — home">
+        <!-- PLACEHOLDER: LOGO — REPLACE WITH L24 GLOBAL LOGO PATH (e.g. src="logo.png") -->
+        <img src="data:image/png;base64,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" alt="L24 Global" width="377" height="216" class="h-8 sm:h-9 w-auto"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" />
+        <span class="hidden text-[15px] font-bold tracking-[0.12em]">L24 GLOBAL</span>
       </a>
 
-      <div class="flex items-center gap-4 sm:gap-8">
-        <ul class="flex items-center gap-4 sm:gap-7 text-[13px] sm:text-sm text-muted">
+      <div class="flex items-center gap-5 sm:gap-8">
+        <ul class="hidden md:flex items-center gap-7 text-sm text-muted">
           <li><a href="#work" class="hover:text-ink transition-colors" data-i18n="nav.work">Work</a></li>
           <li><a href="#services" class="hover:text-ink transition-colors" data-i18n="nav.services">Services</a></li>
+          <li><a href="#about" class="hover:text-ink transition-colors" data-i18n="nav.about">About</a></li>
           <li><a href="#contact" class="hover:text-ink transition-colors" data-i18n="nav.contact">Contact</a></li>
         </ul>
 
         <!-- EN | ES toggle -->
-        <div class="flex items-center text-[12px] sm:text-[13px] font-medium tracking-wide" role="group" aria-label="Language">
+        <div class="flex items-center text-[13px] font-medium tracking-wide" role="group" aria-label="Language">
           <button type="button" data-lang="en" class="lang-btn px-1 py-1 text-ink" aria-pressed="true">EN</button>
           <span class="text-line px-0.5" aria-hidden="true">|</span>
           <button type="button" data-lang="es" class="lang-btn px-1 py-1 text-muted/60 hover:text-ink transition-colors" aria-pressed="false">ES</button>
         </div>
+
+        <!-- Mobile menu button -->
+        <button type="button" id="menu-btn" class="md:hidden -mr-1 p-1.5" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path id="menu-icon" stroke-linecap="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
       </div>
     </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-line bg-paper">
+      <ul class="max-w-site mx-auto px-5 py-2 text-[15px]">
+        <li><a href="#work" class="block py-3 border-b border-line" data-i18n="nav.work">Work</a></li>
+        <li><a href="#services" class="block py-3 border-b border-line" data-i18n="nav.services">Services</a></li>
+        <li><a href="#about" class="block py-3 border-b border-line" data-i18n="nav.about">About</a></li>
+        <li><a href="#contact" class="block py-3" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
   </header>
 
   <main id="top">
 
     <!-- ===================== BLOCK 1 · HERO ===================== -->
-    <section class="max-w-site mx-auto px-5 sm:px-8 pt-20 pb-24 sm:pt-32 sm:pb-36">
+    <section class="max-w-site mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-32 sm:pb-28">
       <div class="max-w-3xl">
-        <p class="flex items-start gap-3 text-[12px] sm:text-[13px] uppercase tracking-[0.18em] text-muted mb-6 sm:mb-8">
-          <span class="inline-block shrink-0 mt-[3px] w-2.5 h-2.5 bg-brand ring-1 ring-ink/80 -skew-x-12" aria-hidden="true"></span>
-          <span data-i18n="hero.eyebrow">Video Producer &amp; Creative Strategist</span>
+        <p class="flex items-center gap-3 text-[12px] sm:text-[13px] uppercase tracking-[0.22em] text-muted mb-6 sm:mb-8">
+          <span class="inline-block shrink-0 w-2.5 h-2.5 bg-brand ring-1 ring-ink/80 -skew-x-12" aria-hidden="true"></span>
+          <span data-i18n="hero.eyebrow">Gainesville · Florida</span>
         </p>
         <h1 class="text-[2.1rem] leading-[1.12] sm:text-5xl lg:text-[3.6rem] sm:leading-[1.06] font-semibold tracking-tight" data-i18n="hero.headline">
-          Strategic Video Production &amp; Creative Positioning for Local Businesses.
+          Strategic Video Production &amp; Creative Positioning for Growing Businesses.
         </h1>
         <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-relaxed text-muted max-w-2xl" data-i18n="hero.sub">
-          Turning great brands and spaces into clear, high-impact visuals that actually attract better clients. Based in Gainesville, FL.
+          L24 Global transforms strong local brands, spaces, and services into clear, high-impact visuals designed to elevate perception and attract better clients.
         </p>
-        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <a href="#contact"
              class="inline-flex items-center gap-2 bg-accent hover:bg-accentHover text-white text-[15px] font-medium px-6 py-3.5 rounded-full transition-colors">
-            <span data-i18n="hero.cta">Book a 10-Min Chat</span>
+            <span data-i18n="hero.cta">Schedule a 10-Min Chat</span>
             <span class="text-brand" aria-hidden="true">→</span>
           </a>
           <a href="#work" class="text-[15px] text-muted hover:text-ink underline underline-offset-4 decoration-line hover:decoration-ink transition-colors" data-i18n="hero.secondary">
-            View selected work
+            View Selected Work
           </a>
         </div>
       </div>
     </section>
 
-    <!-- ===================== BLOCK 2 · SELECTED WORK ===================== -->
-    <section id="work" class="border-t border-line">
+    <!-- ===================== BLOCK 2 · CREDIBILITY STRIP ===================== -->
+    <div class="border-y border-line bg-white">
+      <ul class="max-w-site mx-auto px-5 sm:px-8 py-5 sm:py-6 flex flex-col md:flex-row md:flex-wrap md:items-center md:justify-center gap-y-2.5 md:gap-x-0 text-[12.5px] sm:text-[13px] text-muted leading-snug">
+        <li data-i18n="cred.1">Visual Production &amp; Direction since 2013</li>
+        <li class="hidden md:block px-4 text-line" aria-hidden="true">·</li>
+        <li data-i18n="cred.2">Digital Marketing — The Wharton School (UPenn)</li>
+        <li class="hidden md:block px-4 text-line" aria-hidden="true">·</li>
+        <li data-i18n="cred.3">Institutional Credits: The Kennedy Center, Art Museum of the Americas &amp; Cade Museum</li>
+      </ul>
+    </div>
+
+    <!-- ===================== BLOCK 3 · SELECTED WORK ===================== -->
+    <section id="work">
       <div class="max-w-site mx-auto px-5 sm:px-8 py-20 sm:py-28">
-        <div class="grid sm:grid-cols-12 gap-4 sm:gap-8 mb-12 sm:mb-16">
-          <h2 class="sm:col-span-5 text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="work.title">Selected Work</h2>
-          <p class="sm:col-span-7 text-muted leading-relaxed sm:pt-1.5" data-i18n="work.intro">
-            A look at how visual storytelling elevates local businesses and spaces.
+        <div class="grid md:grid-cols-12 gap-4 md:gap-8 mb-12 sm:mb-16">
+          <h2 class="md:col-span-5 text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="work.title">Selected Work</h2>
+          <p class="md:col-span-7 text-muted leading-relaxed md:pt-1.5" data-i18n="work.intro">
+            A look at how visual storytelling, pacing, and clear direction elevate real businesses, institutions, and spaces.
           </p>
         </div>
 
@@ -145,22 +176,18 @@
         <figure class="mb-10 sm:mb-14">
           <div class="video-frame relative aspect-video w-full overflow-hidden bg-[#EDEDED]">
             <div class="absolute inset-0 flex items-center justify-center text-[13px] tracking-wide text-muted/70">
-              <span data-i18n="work.placeholder">Video embed</span>&nbsp;· 01
+              <span data-i18n="work.placeholder">Video</span>&nbsp;· 01
             </div>
             <!-- REPLACE WITH VIDEO EMBED URL -->
-            <!-- PLACEHOLDER: video 01
+            <!-- PLACEHOLDER: VIDEO 01
                  Vimeo:   https://player.vimeo.com/video/VIDEO_ID?title=0&byline=0&portrait=0&dnt=1
                  YouTube: https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0&modestbranding=1 -->
-            <iframe src=""
-                    class="absolute inset-0 w-full h-full"
-                    title="Featured project"
-                    loading="lazy"
-                    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                    allowfullscreen></iframe>
+            <iframe src="" class="absolute inset-0 w-full h-full" title="Featured project" loading="lazy"
+                    allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
           </div>
           <figcaption class="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-            <span class="text-[15px] font-medium" data-i18n="work.v1.title">Project Title — Client Name</span>
-            <span class="text-[13px] text-muted" data-i18n="work.v1.meta">Brand Film · Real Estate</span>
+            <span class="text-[15px] font-medium" data-i18n="work.v1.title">Project Title — Client</span>
+            <span class="text-[13px] text-muted" data-i18n="work.v1.meta">Brand Film · Institution</span>
           </figcaption>
         </figure>
 
@@ -169,103 +196,118 @@
           <figure>
             <div class="video-frame relative aspect-video w-full overflow-hidden bg-[#EDEDED]">
               <div class="absolute inset-0 flex items-center justify-center text-[13px] tracking-wide text-muted/70">
-                <span data-i18n="work.placeholder">Video embed</span>&nbsp;· 02
+                <span data-i18n="work.placeholder">Video</span>&nbsp;· 02
               </div>
               <!-- REPLACE WITH VIDEO EMBED URL -->
-              <!-- PLACEHOLDER: video 02 -->
-              <iframe src=""
-                      class="absolute inset-0 w-full h-full"
-                      title="Project two"
-                      loading="lazy"
-                      allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                      allowfullscreen></iframe>
+              <!-- PLACEHOLDER: VIDEO 02 -->
+              <iframe src="" class="absolute inset-0 w-full h-full" title="Project two" loading="lazy"
+                      allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
             </div>
             <figcaption class="mt-4">
-              <span class="block text-[15px] font-medium" data-i18n="work.v2.title">Project Title — Client Name</span>
-              <span class="block mt-1 text-[13px] text-muted" data-i18n="work.v2.meta">Commercial · Clinic</span>
+              <span class="block text-[15px] font-medium" data-i18n="work.v2.title">Project Title — Client</span>
+              <span class="block mt-1 text-[13px] text-muted" data-i18n="work.v2.meta">Commercial · Real Estate</span>
             </figcaption>
           </figure>
 
           <figure>
             <div class="video-frame relative aspect-video w-full overflow-hidden bg-[#EDEDED]">
               <div class="absolute inset-0 flex items-center justify-center text-[13px] tracking-wide text-muted/70">
-                <span data-i18n="work.placeholder">Video embed</span>&nbsp;· 03
+                <span data-i18n="work.placeholder">Video</span>&nbsp;· 03
               </div>
               <!-- REPLACE WITH VIDEO EMBED URL -->
-              <!-- PLACEHOLDER: video 03 -->
-              <iframe src=""
-                      class="absolute inset-0 w-full h-full"
-                      title="Project three"
-                      loading="lazy"
-                      allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-                      allowfullscreen></iframe>
+              <!-- PLACEHOLDER: VIDEO 03 -->
+              <iframe src="" class="absolute inset-0 w-full h-full" title="Project three" loading="lazy"
+                      allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
             </div>
             <figcaption class="mt-4">
-              <span class="block text-[15px] font-medium" data-i18n="work.v3.title">Project Title — Client Name</span>
-              <span class="block mt-1 text-[13px] text-muted" data-i18n="work.v3.meta">Short-Form Series · Local Brand</span>
+              <span class="block text-[15px] font-medium" data-i18n="work.v3.title">Project Title — Client</span>
+              <span class="block mt-1 text-[13px] text-muted" data-i18n="work.v3.meta">Short-Form Series · Local Business</span>
             </figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ===================== BLOCK 3 · SERVICES ===================== -->
+    <!-- ===================== BLOCK 4 · SERVICES ===================== -->
     <section id="services" class="border-t border-line bg-white">
       <div class="max-w-site mx-auto px-5 sm:px-8 py-20 sm:py-28">
-        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-12 sm:mb-16" data-i18n="services.title">How I Help</h2>
+        <div class="grid md:grid-cols-12 gap-4 md:gap-8 mb-12 sm:mb-16">
+          <h2 class="md:col-span-5 text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="services.title">How L24 Global Helps</h2>
+          <p class="md:col-span-7 text-muted leading-relaxed md:pt-1.5" data-i18n="services.intro">
+            Every project starts with business clarity—combining cinematic execution with sharp marketing structure.
+          </p>
+        </div>
 
         <div class="grid md:grid-cols-3 gap-12 md:gap-10">
           <article class="border-t border-ink pt-6">
-            <span class="text-[13px] text-muted tabular-nums">01</span>
+            <span class="text-[13px] text-muted tabular-nums">01 /</span>
             <h3 class="mt-3 text-lg font-semibold tracking-tight" data-i18n="services.s1.title">Brand &amp; Commercial Video</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-muted" data-i18n="services.s1.body">
-              High-end promotional videos for your website, properties, or campaigns. Designed to elevate your brand perception from the first second.
+              High-end promotional and brand films for websites, properties, and campaigns. Built to communicate authority, craft, and trust from the very first second.
             </p>
           </article>
 
           <article class="border-t border-ink pt-6">
-            <span class="text-[13px] text-muted tabular-nums">02</span>
+            <span class="text-[13px] text-muted tabular-nums">02 /</span>
             <h3 class="mt-3 text-lg font-semibold tracking-tight" data-i18n="services.s2.title">Strategic Short-Form Content</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-muted" data-i18n="services.s2.body">
-              Monthly packages of Reels, Shorts, and TikToks built with a clear commercial angle—not just pretty shots, but content that drives attention and trust.
+              Ongoing packages of Reels, Shorts, and vertical video engineered with commercial intent—not just aesthetic clips, but structured content that captures attention and drives inquiries.
             </p>
           </article>
 
           <article class="border-t border-ink pt-6">
-            <span class="text-[13px] text-muted tabular-nums">03</span>
+            <span class="text-[13px] text-muted tabular-nums">03 /</span>
             <h3 class="mt-3 text-lg font-semibold tracking-tight" data-i18n="services.s3.title">Visual &amp; Marketing Positioning</h3>
             <p class="mt-3 text-[15px] leading-relaxed text-muted" data-i18n="services.s3.body">
-              Creative diagnosis and messaging strategy. I help you spot what's holding your current presentation back and turn your offer into a simple story that sells.
+              Creative diagnosis, messaging structure, and business presentation optimization. L24 Global identifies where a brand's current visuals or offer lose traction and translates its real value into a simple story that converts.
             </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================== BLOCK 4 · ABOUT & CONTACT ===================== -->
-    <section id="contact" class="border-t border-line">
-      <div class="max-w-site mx-auto px-5 sm:px-8 py-20 sm:py-28 grid md:grid-cols-12 gap-12 md:gap-10">
-        <div class="md:col-span-6">
-          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="about.title">About Jorge</h2>
-          <p class="mt-6 text-base sm:text-[17px] leading-relaxed text-muted" data-i18n="about.bio">
-            I combine a background in Fine Arts and video production with a sharp eye for business optimization and marketing strategy. I don't just hit record—I help local owners translate what makes their business great into visuals that convert.
-          </p>
+    <!-- ===================== BLOCK 5 · ABOUT ===================== -->
+    <section id="about" class="border-t border-line">
+      <div class="max-w-site mx-auto px-5 sm:px-8 py-20 sm:py-28 grid md:grid-cols-12 gap-10 md:gap-12">
+        <div class="md:col-span-5">
+          <div class="portrait-frame relative aspect-[4/5] w-full max-w-[18rem] md:max-w-none overflow-hidden bg-[#EDEDED]">
+            <div class="absolute inset-0 flex items-center justify-center text-[13px] tracking-wide text-muted/70" data-i18n="about.portrait">
+              Founder portrait
+            </div>
+            <!-- REPLACE WITH FOUNDER PORTRAIT -->
+            <!-- PLACEHOLDER: FOUNDER PORTRAIT — set src="jorge-lavoy.jpg" (portrait 4:5, ~1200px tall) -->
+            <img src="" alt="Jorge Lavoy, founder of L24 Global" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </div>
         </div>
 
-        <div class="md:col-span-5 md:col-start-8 md:border-l md:border-line md:pl-10 flex flex-col justify-end">
-          <p class="text-xl sm:text-2xl font-medium leading-snug tracking-tight" data-i18n="contact.cta">
-            Have a space, service, or project that deserves to be seen better? Let’s talk for 10 minutes.
-          </p>
+        <div class="md:col-span-7 md:pt-2">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="about.title">About L24 Global</h2>
+          <div class="mt-6 space-y-5 text-base sm:text-[17px] leading-relaxed text-muted">
+            <p data-i18n="about.p1">L24 Global is a Gainesville-based creative and strategic studio founded by Jorge Lavoy—a multidisciplinary artist, filmmaker, and strategist with over a decade of experience directing audiovisual projects across the United States and Latin America.</p>
+            <p data-i18n="about.p2">Trained in theater and storytelling at Havana's Escuela Nacional de Arte (ENA) and in Digital Marketing and Social Media &amp; Web at The Wharton School, University of Pennsylvania, Jorge founded his first audiovisual production company in 2013. His work spans commercial and documentary films for institutions such as the Kennedy Center, the Art Museum of the Americas, and Gainesville's Cade Museum, alongside museum exhibitions at the Harn Museum of Art and the Tampa Museum of Art.</p>
+            <p class="text-ink" data-i18n="about.p3">L24 Global brings that rare intersection—Fine Arts precision, screen direction, and sharp business optimization—directly to local companies ready to stand out in their market.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <!-- PLACEHOLDER: phone number (E.164 format, e.g. tel:+13525551234) -->
+    <!-- ===================== BLOCK 6 · CONTACT ===================== -->
+    <section id="contact" class="border-t border-line bg-white">
+      <div class="max-w-site mx-auto px-5 sm:px-8 py-20 sm:py-28">
+        <div class="max-w-2xl">
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight" data-i18n="contact.title">Start a Conversation</h2>
+          <p class="mt-6 text-lg sm:text-xl leading-relaxed text-ink" data-i18n="contact.copy">
+            Have a business, space, or project that deserves stronger visual positioning? Schedule a brief 10-minute conversation directly with Jorge to explore practical ideas.
+          </p>
+          <div class="mt-10 flex flex-col sm:flex-row gap-3">
+            <!-- PLACEHOLDER: PHONE — E.164 format, e.g. tel:+13525551234 -->
             <a href="tel:+1XXXXXXXXXX"
-               class="inline-flex items-center justify-center bg-accent hover:bg-accentHover text-white text-[15px] font-medium px-6 py-3.5 rounded-full transition-colors"
+               class="inline-flex items-center justify-center bg-accent hover:bg-accentHover text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
                data-i18n="contact.call">Call / Text</a>
-            <!-- PLACEHOLDER: email address -->
-            <a href="mailto:youremail@domain.com"
-               class="inline-flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-6 py-3.5 rounded-full transition-colors"
-               data-i18n="contact.email">Email Me</a>
+            <!-- PLACEHOLDER: EMAIL -->
+            <a href="mailto:contact@l24global.com"
+               class="inline-flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
+               data-i18n="contact.email">Email L24 Global</a>
           </div>
         </div>
       </div>
@@ -274,81 +316,101 @@
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="border-t border-line">
-    <div class="max-w-site mx-auto px-5 sm:px-8 py-8 flex items-center justify-between gap-4 text-[13px] text-muted">
-      <!-- PLACEHOLDER: brand name -->
-      <span>© <span id="year">2026</span> L24 Global — Gainesville, FL</span>
-      <img src="data:image/png;base64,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" alt="" width="377" height="216" class="h-6 w-auto opacity-90" aria-hidden="true" />
+    <div class="max-w-site mx-auto px-5 sm:px-8 py-8 flex items-center justify-between gap-6 text-[13px] text-muted">
+      <span data-i18n="footer">© 2026 L24 Global · Gainesville, Florida. All rights reserved.</span>
+      <!-- PLACEHOLDER: LOGO (footer) -->
+      <img src="data:image/png;base64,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" alt="" width="377" height="216" class="h-6 w-auto shrink-0" aria-hidden="true" />
     </div>
   </footer>
 
-  <!-- ===================== LANGUAGE TOGGLE ===================== -->
+  <!-- ===================== SCRIPT: LANGUAGE + MENU ===================== -->
   <script>
     const I18N = {
       en: {
         'meta.title': 'L24 Global — Strategic Video Production · Gainesville, FL',
         'nav.work': 'Work',
         'nav.services': 'Services',
+        'nav.about': 'About',
         'nav.contact': 'Contact',
-        'hero.eyebrow': 'Video Producer & Creative Strategist',
-        'hero.headline': 'Strategic Video Production & Creative Positioning for Local Businesses.',
-        'hero.sub': 'Turning great brands and spaces into clear, high-impact visuals that actually attract better clients. Based in Gainesville, FL.',
-        'hero.cta': 'Book a 10-Min Chat',
-        'hero.secondary': 'View selected work',
+        'hero.eyebrow': 'Gainesville · Florida',
+        'hero.headline': 'Strategic Video Production & Creative Positioning for Growing Businesses.',
+        'hero.sub': 'L24 Global transforms strong local brands, spaces, and services into clear, high-impact visuals designed to elevate perception and attract better clients.',
+        'hero.cta': 'Schedule a 10-Min Chat',
+        'hero.secondary': 'View Selected Work',
+        'cred.1': 'Visual Production & Direction since 2013',
+        'cred.2': 'Digital Marketing — The Wharton School (UPenn)',
+        'cred.3': 'Institutional Credits: The Kennedy Center, Art Museum of the Americas & Cade Museum',
         'work.title': 'Selected Work',
-        'work.intro': 'A look at how visual storytelling elevates local businesses and spaces.',
-        'work.placeholder': 'Video embed',
-        // PLACEHOLDER: video titles & categories (EN)
-        'work.v1.title': 'Project Title — Client Name',
-        'work.v1.meta': 'Brand Film · Real Estate',
-        'work.v2.title': 'Project Title — Client Name',
-        'work.v2.meta': 'Commercial · Clinic',
-        'work.v3.title': 'Project Title — Client Name',
-        'work.v3.meta': 'Short-Form Series · Local Brand',
-        'services.title': 'How I Help',
+        'work.intro': 'A look at how visual storytelling, pacing, and clear direction elevate real businesses, institutions, and spaces.',
+        'work.placeholder': 'Video',
+        // PLACEHOLDER: video titles & category labels (EN)
+        'work.v1.title': 'Project Title — Client',
+        'work.v1.meta': 'Brand Film · Institution',
+        'work.v2.title': 'Project Title — Client',
+        'work.v2.meta': 'Commercial · Real Estate',
+        'work.v3.title': 'Project Title — Client',
+        'work.v3.meta': 'Short-Form Series · Local Business',
+        'services.title': 'How L24 Global Helps',
+        'services.intro': 'Every project starts with business clarity—combining cinematic execution with sharp marketing structure.',
         'services.s1.title': 'Brand & Commercial Video',
-        'services.s1.body': 'High-end promotional videos for your website, properties, or campaigns. Designed to elevate your brand perception from the first second.',
+        'services.s1.body': 'High-end promotional and brand films for websites, properties, and campaigns. Built to communicate authority, craft, and trust from the very first second.',
         'services.s2.title': 'Strategic Short-Form Content',
-        'services.s2.body': 'Monthly packages of Reels, Shorts, and TikToks built with a clear commercial angle—not just pretty shots, but content that drives attention and trust.',
+        'services.s2.body': 'Ongoing packages of Reels, Shorts, and vertical video engineered with commercial intent—not just aesthetic clips, but structured content that captures attention and drives inquiries.',
         'services.s3.title': 'Visual & Marketing Positioning',
-        'services.s3.body': "Creative diagnosis and messaging strategy. I help you spot what's holding your current presentation back and turn your offer into a simple story that sells.",
-        'about.title': 'About Jorge',
-        'about.bio': "I combine a background in Fine Arts and video production with a sharp eye for business optimization and marketing strategy. I don't just hit record—I help local owners translate what makes their business great into visuals that convert.",
-        'contact.cta': 'Have a space, service, or project that deserves to be seen better? Let’s talk for 10 minutes.',
+        'services.s3.body': "Creative diagnosis, messaging structure, and business presentation optimization. L24 Global identifies where a brand's current visuals or offer lose traction and translates its real value into a simple story that converts.",
+        'about.portrait': 'Founder portrait',
+        'about.title': 'About L24 Global',
+        'about.p1': 'L24 Global is a Gainesville-based creative and strategic studio founded by Jorge Lavoy—a multidisciplinary artist, filmmaker, and strategist with over a decade of experience directing audiovisual projects across the United States and Latin America.',
+        'about.p2': "Trained in theater and storytelling at Havana's Escuela Nacional de Arte (ENA) and in Digital Marketing and Social Media & Web at The Wharton School, University of Pennsylvania, Jorge founded his first audiovisual production company in 2013. His work spans commercial and documentary films for institutions such as the Kennedy Center, the Art Museum of the Americas, and Gainesville's Cade Museum, alongside museum exhibitions at the Harn Museum of Art and the Tampa Museum of Art.",
+        'about.p3': 'L24 Global brings that rare intersection—Fine Arts precision, screen direction, and sharp business optimization—directly to local companies ready to stand out in their market.',
+        'contact.title': 'Start a Conversation',
+        'contact.copy': 'Have a business, space, or project that deserves stronger visual positioning? Schedule a brief 10-minute conversation directly with Jorge to explore practical ideas.',
         'contact.call': 'Call / Text',
-        'contact.email': 'Email Me'
+        'contact.email': 'Email L24 Global',
+        'footer': '© 2026 L24 Global · Gainesville, Florida. All rights reserved.'
       },
       es: {
         'meta.title': 'L24 Global — Producción de Video Estratégico · Gainesville, FL',
         'nav.work': 'Trabajo',
         'nav.services': 'Servicios',
+        'nav.about': 'Nosotros',
         'nav.contact': 'Contacto',
-        'hero.eyebrow': 'Productor de Video y Estratega Creativo',
+        'hero.eyebrow': 'Gainesville · Florida',
         'hero.headline': 'Producción de Video Estratégico y Posicionamiento Creativo para Negocios.',
-        'hero.sub': 'Transformo grandes marcas y espacios en piezas visuales claras y de alto impacto que atraen mejores clientes. Con base en Gainesville, FL.',
+        'hero.sub': 'L24 Global transforma marcas, espacios y servicios en piezas visuales claras y de alto impacto, diseñadas para elevar la percepción de negocio y atraer mejores clientes.',
         'hero.cta': 'Agendar charla de 10 min',
-        'hero.secondary': 'Ver trabajo seleccionado',
+        'hero.secondary': 'Ver Trabajo Seleccionado',
+        'cred.1': 'Dirección y Producción Audiovisual desde 2013',
+        'cred.2': 'Marketing Digital — The Wharton School (UPenn)',
+        'cred.3': 'Créditos Institucionales: The Kennedy Center, Art Museum of the Americas y Cade Museum',
         'work.title': 'Trabajo Seleccionado',
-        'work.intro': 'Una muestra de cómo la narrativa visual eleva la percepción de negocios y espacios reales.',
+        'work.intro': 'Una muestra de cómo la narrativa visual, el ritmo y la dirección estratégica elevan negocios, instituciones y espacios reales.',
         'work.placeholder': 'Video',
-        // PLACEHOLDER: video titles & categories (ES)
+        // PLACEHOLDER: video titles & category labels (ES)
         'work.v1.title': 'Título del Proyecto — Cliente',
-        'work.v1.meta': 'Video de Marca · Bienes Raíces',
+        'work.v1.meta': 'Video de Marca · Institución',
         'work.v2.title': 'Título del Proyecto — Cliente',
-        'work.v2.meta': 'Comercial · Clínica',
+        'work.v2.meta': 'Comercial · Bienes Raíces',
         'work.v3.title': 'Título del Proyecto — Cliente',
-        'work.v3.meta': 'Serie de Contenido Corto · Marca Local',
-        'services.title': 'Cómo te ayudo',
+        'work.v3.meta': 'Serie de Contenido Corto · Negocio Local',
+        'services.title': 'Cómo ayuda L24 Global',
+        'services.intro': 'Cada proyecto comienza con claridad comercial, combinando ejecución cinematográfica con una estructura precisa de marketing.',
         'services.s1.title': 'Video Comercial y de Marca',
-        'services.s1.body': 'Videos promocionales de alto nivel para tu web, propiedades o campañas. Diseñados para elevar la percepción de tu negocio desde el primer segundo.',
+        'services.s1.body': 'Piezas promocionales y de marca de alto nivel para sitios web, propiedades y campañas. Diseñadas para comunicar autoridad, calidad y confianza desde el primer segundo.',
         'services.s2.title': 'Contenido Corto Estratégico',
-        'services.s2.body': 'Paquetes mensuales de Reels, Shorts y TikToks pensados con intención comercial: no solo tomas bonitas, sino contenido que genera atención y confianza.',
+        'services.s2.body': 'Paquetes continuos de Reels, Shorts y video vertical diseñados con intención comercial: no solo tomas estéticas, sino contenido estructurado que capta atención y genera clientes.',
         'services.s3.title': 'Posicionamiento Visual y de Marketing',
-        'services.s3.body': 'Diagnóstico creativo y estructura del mensaje. Te ayudo a detectar qué frena tu presentación actual y a traducir tu oferta en una historia simple que vende.',
-        'about.title': 'Sobre Jorge',
-        'about.bio': 'Combino mi formación en Bellas Artes y producción audiovisual con un enfoque práctico en optimización de negocios y estrategia de marketing. No solo grabo video: ayudo a dueños de negocio a traducir su verdadero valor en imágenes que convierten.',
-        'contact.cta': '¿Tienes un espacio, servicio o proyecto que merece mostrarse mejor? Conversemos 10 minutos.',
+        'services.s3.body': 'Diagnóstico creativo, estructura de mensaje y optimización de la presentación comercial. L24 Global identifica dónde pierde fuerza la imagen o la oferta actual de un negocio y traduce su valor real en una historia simple que convierte.',
+        'about.portrait': 'Retrato del fundador',
+        'about.title': 'Sobre L24 Global',
+        'about.p1': 'L24 Global es un estudio creativo y estratégico con sede en Gainesville, fundado por Jorge Lavoy, artista multidisciplinario, realizador audiovisual y estratega con más de una década dirigiendo proyectos visuales en Estados Unidos y Latinoamérica.',
+        'about.p2': 'Formado en teatro y narrativa escénica en la Escuela Nacional de Arte (ENA) de La Habana, y especializado en Marketing Digital y Social Media & Web en The Wharton School, University of Pennsylvania, Jorge fundó su primera productora audiovisual en 2013. Su trayectoria incluye filmes documentales y promocionales para instituciones como el Kennedy Center, el Art Museum of the Americas y el Cade Museum en Gainesville, además de obra exhibida en el Harn Museum of Art y el Tampa Museum of Art.',
+        'about.p3': 'L24 Global lleva esa combinación poco común —precisión de bellas artes, dirección audiovisual y optimización estratégica de negocios— directamente a empresas locales listas para destacar en su mercado.',
+        'contact.title': 'Iniciar una Conversación',
+        'contact.copy': '¿Tienes un negocio, espacio o proyecto que merece un posicionamiento visual más sólido? Agenda una breve conversación de 10 minutos directamente con Jorge para explorar ideas prácticas.',
         'contact.call': 'Llamar / Mensaje',
-        'contact.email': 'Enviar Correo'
+        'contact.email': 'Enviar Correo',
+        'footer': '© 2026 L24 Global · Gainesville, Florida. Todos los derechos reservados.'
       }
     };
 
@@ -360,14 +422,12 @@
       });
       document.documentElement.lang = lang;
       document.title = dict['meta.title'];
-
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === lang;
         btn.setAttribute('aria-pressed', active);
         btn.classList.toggle('text-ink', active);
         btn.classList.toggle('text-muted/60', !active);
       });
-
       try { localStorage.setItem('lang', lang); } catch (e) {}
     }
 
@@ -380,7 +440,21 @@
     try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
     if (saved !== 'en') setLang(saved);
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+    function closeMenu() {
+      menu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      icon.setAttribute('d', 'M4 8h16M4 16h16');
+    }
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+      icon.setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 8h16M4 16h16');
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   </script>
 </body>
 </html>
