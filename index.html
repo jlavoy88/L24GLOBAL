@@ -302,7 +302,7 @@
           <p class="mt-6 text-lg sm:text-xl leading-relaxed text-ink" data-i18n="contact.copy">
             Have a business, space, or project that deserves stronger visual positioning? Schedule a brief 10-minute conversation directly with Jorge to explore practical ideas.
           </p>
-          <div class="mt-10 flex flex-col sm:flex-row gap-3">
+          <div class="mt-10 flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <!-- PLACEHOLDER: PHONE — E.164 format, e.g. tel:+13525551234 -->
             <a href="tel:+13058572326"
                class="inline-flex items-center justify-center bg-accent hover:bg-accentHover text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
@@ -311,6 +311,12 @@
             <a href="sms:+13058572326"
                class="inline-flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
                data-i18n="contact.text">Text</a>
+            <!-- PLACEHOLDER: PHONE (WhatsApp, digits only with country code) -->
+            <a href="https://wa.me/13058572326" target="_blank" rel="noopener"
+               class="inline-flex items-center justify-center gap-2 border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.42 9.42 0 0 1-1.45-5.03c0-5.21 4.24-9.45 9.46-9.45 2.53 0 4.9.99 6.69 2.78a9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.44 9.45zm8.05-17.5A11.32 11.32 0 0 0 12.04.67C5.77.67.67 5.77.67 12.04c0 2 .52 3.96 1.52 5.68L.57 23.33l5.74-1.5a11.33 11.33 0 0 0 5.73 1.46h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.89-3.33-8.04z"/></svg>
+              <span>WhatsApp</span>
+            </a>
             <!-- PLACEHOLDER: EMAIL -->
             <a href="mailto:contact@l24global.com"
                class="inline-flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
