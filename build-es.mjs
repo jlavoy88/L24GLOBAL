@@ -17,6 +17,7 @@ const PAGES = [
   { path: '/',                         src: 'index.html',                         dict: 'i18n/es.json' },
   { path: '/work/rmc-property-group/', src: 'work/rmc-property-group/index.html', dict: 'i18n/es-rmc-property-group.json' },
   { path: '/work/enso/',               src: 'work/enso/index.html',               dict: 'i18n/es-enso.json' },
+  { path: '/work/mi-apa/',             src: 'work/mi-apa/index.html',             dict: 'i18n/es-mi-apa.json' },
 ];
 
 const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
