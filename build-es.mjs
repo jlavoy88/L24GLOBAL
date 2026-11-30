@@ -18,6 +18,7 @@ const PAGES = [
   { path: '/work/rmc-property-group/', src: 'work/rmc-property-group/index.html', dict: 'i18n/es-rmc-property-group.json' },
   { path: '/work/enso/',               src: 'work/enso/index.html',               dict: 'i18n/es-enso.json' },
   { path: '/work/mi-apa/',             src: 'work/mi-apa/index.html',             dict: 'i18n/es-mi-apa.json' },
+  { path: '/work/alain-perez-el-ciego-sin-baston/', src: 'work/alain-perez-el-ciego-sin-baston/index.html', dict: 'i18n/es-alain-perez.json' },
 ];
 
 const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
