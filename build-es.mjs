@@ -16,6 +16,7 @@ const SITE = 'https://www.l24global.com';
 const PAGES = [
   { path: '/',                         src: 'index.html',                         dict: 'i18n/es.json' },
   { path: '/work/rmc-property-group/', src: 'work/rmc-property-group/index.html', dict: 'i18n/es-rmc-property-group.json' },
+  { path: '/work/enso/',               src: 'work/enso/index.html',               dict: 'i18n/es-enso.json' },
 ];
 
 const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
