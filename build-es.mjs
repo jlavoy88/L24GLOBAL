@@ -1,60 +1,95 @@
-// Generates the Spanish page (es/index.html) from index.html + i18n/es.json.
-// Usage: node build-es.mjs   (run after any change to index.html or i18n/es.json, then commit both)
+// Generates the Spanish pages and sitemap.xml from the English pages + i18n/*.json.
+// Usage: node build-es.mjs   (run after any change to an English page or Spanish JSON, then commit everything)
 //
-// Why: Google only indexes text that is in the page itself. A JS language toggle
-// leaves the Spanish copy invisible to search; a real /es/ URL with hreflang lets
-// the Spanish version rank for Spanish searches ("producción de video Gainesville").
+// Why: Google only indexes text that is in the page itself. Real /es/ URLs with
+// hreflang let the Spanish versions rank for Spanish searches.
+//
+// To add a page: create the English page, a Spanish JSON with a string for every
+// data-i18n key, and add an entry to PAGES below.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
 
 const SITE = 'https://www.l24global.com';
-const es = JSON.parse(readFileSync('i18n/es.json', 'utf8'));
-let html = readFileSync('index.html', 'utf8');
+
+// path = the English URL path. Spanish lives at /es + path.
+const PAGES = [
+  { path: '/',                         src: 'index.html',                         dict: 'i18n/es.json' },
+  { path: '/work/rmc-property-group/', src: 'work/rmc-property-group/index.html', dict: 'i18n/es-rmc-property-group.json' },
+];
 
 const escText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = s => escText(s).replace(/"/g, '&quot;');
 
-// Replace exactly one occurrence; fail loudly if index.html changed shape.
-function swap(from, to) {
-  const n = html.split(from).length - 1;
-  if (n !== 1) throw new Error(`Expected 1 match, found ${n}: ${from.slice(0, 80)}`);
-  html = html.replace(from, () => to);
+function buildPage({ path, src, dict }) {
+  const es = JSON.parse(readFileSync(dict, 'utf8'));
+  const esPath = '/es' + path;
+  let html = readFileSync(src, 'utf8');
+
+  // Replace exactly one occurrence; fail loudly if the page changed shape.
+  const swap = (from, to) => {
+    const n = html.split(from).length - 1;
+    if (n !== 1) throw new Error(`${src}: expected 1 match, found ${n}: ${from.slice(0, 80)}`);
+    html = html.replace(from, () => to);
+  };
+  const attr = (re, value) => {
+    if (!re.test(html)) throw new Error(`${src}: no match for ${re}`);
+    html = html.replace(re, (_, pre, post) => pre + escAttr(value) + post);
+  };
+  const need = k => { if (!(k in es)) throw new Error(`${dict}: missing "${k}"`); return es[k]; };
+
+  // <head>
+  swap('<html lang="en"', '<html lang="es"');
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escText(need('meta.title'))}</title>`);
+  attr(/(<meta name="description" content=")[^"]*(")/, need('meta.description'));
+  attr(/(<meta property="og:title" content=")[^"]*(")/, need('meta.title'));
+  attr(/(<meta property="og:description" content=")[^"]*(")/, need('meta.ogDescription'));
+  swap(`<meta property="og:url" content="${SITE}${path}" />`, `<meta property="og:url" content="${SITE}${esPath}" />`);
+  swap(`<link rel="canonical" href="${SITE}${path}" />`, `<link rel="canonical" href="${SITE}${esPath}" />`);
+  swap('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="es_US" />');
+  swap('<meta property="og:locale:alternate" content="es_US" />', '<meta property="og:locale:alternate" content="en_US" />');
+
+  // Language switch: make ES the current page
+  swap(`<a href="${path}" hreflang="en" lang="en" class="px-1 py-1 text-ink" aria-current="page">EN</a>`,
+       `<a href="${path}" hreflang="en" lang="en" class="px-1 py-1 text-muted/60 hover:text-ink transition-colors">EN</a>`);
+  swap(`<a href="${esPath}" hreflang="es" lang="es" class="px-1 py-1 text-muted/60 hover:text-ink transition-colors">ES</a>`,
+       `<a href="${esPath}" hreflang="es" lang="es" class="px-1 py-1 text-ink" aria-current="page">ES</a>`);
+
+  // Internal links marked data-l10n-href point to the Spanish version of their target
+  html = html.replace(/href="\/([^"]*)" data-l10n-href/g, 'href="/es/$1" data-l10n-href');
+
+  // Optional per-page alt text
+  if ('meta.portraitAlt' in es) attr(/(alt=")Jorge Lavoy, founder of L24 Global[^"]*(")/, es['meta.portraitAlt']);
+
+  // Body copy: every element with data-i18n="key" holds plain text only
+  const missing = [];
+  html = html.replace(/(<([a-z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
+    (m, open, tag, key, _inner, close) => {
+      if (!(key in es)) { missing.push(key); return m; }
+      return open + escText(es[key]) + close;
+    });
+  if (missing.length) throw new Error(`${dict}: missing Spanish strings: ${[...new Set(missing)].join(', ')}`);
+
+  const out = esPath.slice(1) + 'index.html';
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html.replace('<!DOCTYPE html>',
+    `<!DOCTYPE html>\n<!-- GENERATED by build-es.mjs from ${src} + ${dict}. Do not edit by hand. -->`));
+  console.log('Wrote', out);
 }
-const attr = (re, value) => {
-  if (!re.test(html)) throw new Error(`No match: ${re}`);
-  html = html.replace(re, (_, pre, post) => pre + escAttr(value) + post);
-};
 
-// <head>
-swap('<html lang="en"', '<html lang="es"');
-html = html.replace(/<title>[^<]*<\/title>/, `<title>${escText(es['meta.title'])}</title>`);
-attr(/(<meta name="description" content=")[^"]*(")/, es['meta.description']);
-attr(/(<meta property="og:title" content=")[^"]*(")/, es['meta.title']);
-attr(/(<meta property="og:description" content=")[^"]*(")/, es['meta.ogDescription']);
-swap(`<meta property="og:url" content="${SITE}/" />`, `<meta property="og:url" content="${SITE}/es/" />`);
-swap(`<link rel="canonical" href="${SITE}/" />`, `<link rel="canonical" href="${SITE}/es/" />`);
-swap('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="es_US" />');
-swap('<meta property="og:locale:alternate" content="es_US" />', '<meta property="og:locale:alternate" content="en_US" />');
+function buildSitemap() {
+  const today = new Date().toISOString().slice(0, 10);
+  const alts = path => [
+    `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${path}" />`,
+    `    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/es${path}" />`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${path}" />`,
+  ].join('\n');
+  const urls = PAGES.flatMap(({ path }) => [path, '/es' + path].map(loc =>
+    `  <url>\n    <loc>${SITE}${loc}</loc>\n    <lastmod>${today}</lastmod>\n${alts(path)}\n  </url>`));
+  writeFileSync('sitemap.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+  console.log('Wrote sitemap.xml');
+}
 
-// Language switch: make ES the current page
-swap('<a href="/" hreflang="en" lang="en" class="px-1 py-1 text-ink" aria-current="page">EN</a>',
-     '<a href="/" hreflang="en" lang="en" class="px-1 py-1 text-muted/60 hover:text-ink transition-colors">EN</a>');
-swap('<a href="/es/" hreflang="es" lang="es" class="px-1 py-1 text-muted/60 hover:text-ink transition-colors">ES</a>',
-     '<a href="/es/" hreflang="es" lang="es" class="px-1 py-1 text-ink" aria-current="page">ES</a>');
-
-// Portrait alt text
-attr(/(alt=")Jorge Lavoy, founder of L24 Global[^"]*(")/, es['meta.portraitAlt']);
-
-// Body copy: every element with data-i18n="key" holds plain text only
-const missing = [];
-html = html.replace(/(<([a-z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
-  (m, open, tag, key, _inner, close) => {
-    if (!(key in es)) { missing.push(key); return m; }
-    return open + escText(es[key]) + close;
-  });
-if (missing.length) throw new Error(`Missing Spanish strings in i18n/es.json: ${[...new Set(missing)].join(', ')}`);
-
-mkdirSync('es', { recursive: true });
-writeFileSync('es/index.html',
-  html.replace('<!DOCTYPE html>', '<!DOCTYPE html>\n<!-- GENERATED by build-es.mjs from index.html + i18n/es.json. Do not edit by hand. -->'));
-console.log('Wrote es/index.html');
+PAGES.forEach(buildPage);
+buildSitemap();

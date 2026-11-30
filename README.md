@@ -2,10 +2,12 @@
 
 Bilingual (EN/ES) portfolio site for L24 Global — strategic video production & creative positioning, Gainesville, FL.
 
-- `index.html` — the English page (Tailwind via CDN, vanilla JS, logo embedded). Source of truth for layout and English copy.
-- `i18n/es.json` — Spanish copy. Keys match the `data-i18n` attributes in `index.html`.
-- `es/index.html` — the Spanish page, **generated**. Don't edit it by hand.
-- `robots.txt`, `sitemap.xml` — for search engines (sitemap lists both languages with hreflang).
+- `index.html` — English homepage (Tailwind via CDN, vanilla JS). Source of truth for layout and English copy.
+- `work/<client>/index.html` — English case study pages (e.g. `work/rmc-property-group/`).
+- `i18n/*.json` — Spanish copy for each page. Keys match the `data-i18n` attributes.
+- `es/…` — Spanish pages, **generated**. Don't edit by hand.
+- `sitemap.xml` — **generated** (all pages, both languages, with hreflang). `robots.txt` points to it.
+- `assets/l24-logo.png` — logo file used by the case study pages.
 
 ## After editing
 
@@ -13,7 +15,9 @@ Bilingual (EN/ES) portfolio site for L24 Global — strategic video production &
 node build-es.mjs
 ```
 
-Run this after any change to `index.html` or `i18n/es.json`, then commit everything including `es/index.html`. If you add a new `data-i18n` element, add its Spanish string to `i18n/es.json` too; the build stops and lists any that are missing.
+Run this after any change to an English page or Spanish JSON, then commit everything (including `es/` and `sitemap.xml`). If you add a `data-i18n` element, add its Spanish string to that page's JSON; the build stops and lists any that are missing. Links to other pages on the site get a `data-l10n-href` attribute so the Spanish version points to the Spanish page.
+
+To add a page: create the English page, its Spanish JSON, and add it to `PAGES` in `build-es.mjs`.
 
 ## Local SEO notes
 
