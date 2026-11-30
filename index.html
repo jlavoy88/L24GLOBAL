@@ -4,6 +4,9 @@
   L24 GLOBAL — Strategic Video Production & Creative Positioning
   www.l24global.com · Single page · Tailwind (CDN) + vanilla JS
 
+  LANGUAGES: this file is the English page. The Spanish page (/es/) is
+  generated from it + i18n/es.json — run `node build-es.mjs` after edits.
+
   PLACEHOLDERS — search this file for "PLACEHOLDER" to find each one:
     1. LOGO .............. embedded as a data URI (nav, footer, favicon).
                            To use a file instead, set src="logo.png".
@@ -12,20 +15,76 @@
     4. PHONE ............. tel:+13058572326 / sms:+13058572326
     5. EMAIL ............. mailto:contact@l24global.com
 
-  All EN / ES copy lives in the I18N dictionary at the bottom.
+  Spanish copy lives in i18n/es.json (keys = data-i18n attributes).
   ============================================================
 -->
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L24 Global — Strategic Video Production · Gainesville, FL</title>
-  <meta name="description" content="L24 Global is a Gainesville, Florida studio for strategic video production and creative positioning, founded by filmmaker and strategist Jorge Lavoy." />
+  <title>L24 Global — Video Production in Gainesville, FL</title>
+  <meta name="description" content="L24 Global is a Gainesville, Florida video production studio — brand films, commercials, short-form content and aerial property video for businesses in Gainesville, Jonesville, Newberry and Alachua." />
   <meta name="theme-color" content="#FAFAFA" />
-  <meta property="og:title" content="L24 Global — Strategic Video Production · Gainesville, FL" />
+  <link rel="canonical" href="https://www.l24global.com/" />
+  <link rel="alternate" hreflang="en" href="https://www.l24global.com/" />
+  <link rel="alternate" hreflang="es" href="https://www.l24global.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.l24global.com/" />
+  <meta property="og:title" content="L24 Global — Video Production in Gainesville, FL" />
   <meta property="og:description" content="Clear, high-impact visuals that elevate perception and attract better clients." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.l24global.com/" />
+  <meta property="og:image" content="https://www.l24global.com/jorge-lavoy.jpg" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_US" />
+
+  <!-- Structured data: tells Google who/where the business is (local SEO).
+       After the Google Business Profile is live, add its URL (and Instagram/YouTube/Vimeo) to "sameAs". -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": "https://www.l24global.com/#business",
+    "name": "L24 Global",
+    "description": "Strategic video production and creative positioning studio in Gainesville, Florida: brand films, commercial video, short-form content and aerial commercial property video.",
+    "url": "https://www.l24global.com/",
+    "telephone": "+1-305-857-2326",
+    "email": "contact@l24global.com",
+    "image": "https://www.l24global.com/jorge-lavoy.jpg",
+    "priceRange": "$$",
+    "knowsLanguage": ["en", "es"],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gainesville",
+      "addressRegion": "FL",
+      "addressCountry": "US"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Gainesville, FL" },
+      { "@type": "City", "name": "Jonesville, FL" },
+      { "@type": "City", "name": "Newberry, FL" },
+      { "@type": "City", "name": "Alachua, FL" },
+      { "@type": "City", "name": "High Springs, FL" },
+      { "@type": "AdministrativeArea", "name": "Alachua County, FL" }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Jorge Lavoy",
+      "jobTitle": "Founder & Director",
+      "image": "https://www.l24global.com/jorge-lavoy.jpg"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Video production services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brand & Commercial Video" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Strategic Short-Form Content (Reels, Shorts, vertical video)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Commercial Real Estate & Aerial Drone Video" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Visual & Marketing Positioning" } }
+      ]
+    },
+    "sameAs": []
+  }
+  </script>
   <!-- PLACEHOLDER: LOGO (favicon) -->
   <link rel="icon" type="image/png" href="data:image/png;base64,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" />
 
@@ -97,10 +156,11 @@
         </ul>
 
         <!-- EN | ES toggle -->
+        <!-- Real links so Google indexes each language separately (es/ is generated — see README) -->
         <div class="flex items-center text-[13px] font-medium tracking-wide" role="group" aria-label="Language">
-          <button type="button" data-lang="en" class="lang-btn px-1 py-1 text-ink" aria-pressed="true">EN</button>
+          <a href="/" hreflang="en" lang="en" class="px-1 py-1 text-ink" aria-current="page">EN</a>
           <span class="text-line px-0.5" aria-hidden="true">|</span>
-          <button type="button" data-lang="es" class="lang-btn px-1 py-1 text-muted/60 hover:text-ink transition-colors" aria-pressed="false">ES</button>
+          <a href="/es/" hreflang="es" lang="es" class="px-1 py-1 text-muted/60 hover:text-ink transition-colors">ES</a>
         </div>
 
         <!-- Mobile menu button -->
@@ -133,7 +193,7 @@
           <span data-i18n="hero.eyebrow">Gainesville · Florida</span>
         </p>
         <h1 class="text-[2.1rem] leading-[1.12] sm:text-5xl lg:text-[3.6rem] sm:leading-[1.06] font-semibold tracking-tight" data-i18n="hero.headline">
-          Strategic Video Production &amp; Creative Positioning for Growing Businesses.
+          Video Production &amp; Creative Positioning for Gainesville Businesses.
         </h1>
         <p class="mt-6 sm:mt-8 text-base sm:text-lg leading-relaxed text-muted max-w-2xl" data-i18n="hero.sub">
           L24 Global transforms strong local brands, spaces, and services into clear, high-impact visuals designed to elevate perception and attract better clients.
@@ -182,7 +242,7 @@
             <!-- PLACEHOLDER: VIDEO 01
                  Vimeo:   https://player.vimeo.com/video/VIDEO_ID?title=0&byline=0&portrait=0&dnt=1
                  YouTube: https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0&modestbranding=1 -->
-            <iframe src="https://player.vimeo.com/video/1251100389?h=237fd1e8a9&amp;autopause=0&amp;player_id=0&amp;app_id=58479" class="absolute inset-0 w-full h-full" title="Enso — brand film" loading="lazy"
+            <iframe src="https://player.vimeo.com/video/1251100389?h=237fd1e8a9&amp;autopause=0&amp;player_id=0&amp;app_id=58479" class="absolute inset-0 w-full h-full" title="Enso at Tioga — brand film, Jonesville FL (L24 Global)" loading="lazy"
                     allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
           </div>
           <figcaption class="mt-4">
@@ -203,7 +263,7 @@
               </div>
               <!-- REPLACE WITH VIDEO EMBED URL -->
               <!-- PLACEHOLDER: VIDEO 02 -->
-              <iframe src="https://player.vimeo.com/video/1251103551?h=61d3384736&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 w-full h-full" title="Mi Apá — commercial spot" loading="lazy"
+              <iframe src="https://player.vimeo.com/video/1251103551?h=61d3384736&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1" class="absolute inset-0 w-full h-full" title="Mi Apá Latin Café — commercial spot, Gainesville FL (L24 Global)" loading="lazy"
                       allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
             </div>
             <figcaption class="mt-4">
@@ -220,7 +280,7 @@
               </div>
               <!-- REPLACE WITH VIDEO EMBED URL -->
               <!-- PLACEHOLDER: VIDEO 03 -->
-              <iframe src="https://player.vimeo.com/video/1251107574?h=16f4b4088c&amp;autopause=0&amp;player_id=0&amp;app_id=58479" class="absolute inset-0 w-full h-full" title="19 &amp; Main — commercial property film" loading="lazy"
+              <iframe src="https://player.vimeo.com/video/1251107574?h=16f4b4088c&amp;autopause=0&amp;player_id=0&amp;app_id=58479" class="absolute inset-0 w-full h-full" title="US Hwy 19 &amp; Main St — aerial commercial property film (L24 Global)" loading="lazy"
                       allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
             </div>
             <figcaption class="mt-4">
@@ -281,7 +341,7 @@
             </div>
             <!-- REPLACE WITH FOUNDER PORTRAIT -->
             <!-- PLACEHOLDER: FOUNDER PORTRAIT — set src="jorge-lavoy.jpg" (portrait 4:5, ~1200px tall) -->
-            <img src="jorge-lavoy.jpg" alt="Jorge Lavoy, founder of L24 Global" width="960" height="1200" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />
+            <img src="/jorge-lavoy.jpg" alt="Jorge Lavoy, founder of L24 Global — video production in Gainesville, FL" width="960" height="1200" class="absolute inset-0 w-full h-full object-cover object-top" loading="lazy" />
           </div>
         </div>
 
@@ -322,6 +382,9 @@
                class="inline-flex items-center justify-center border border-ink text-ink hover:bg-ink hover:text-white text-[15px] font-medium px-7 py-3.5 rounded-full transition-colors"
                data-i18n="contact.email">Email L24 Global</a>
           </div>
+          <p class="mt-8 text-[14px] leading-relaxed text-muted" data-i18n="contact.area">
+            Based in Gainesville, FL — serving Jonesville, Newberry, Alachua, High Springs and North Central Florida.
+          </p>
         </div>
       </div>
     </section>
@@ -336,127 +399,8 @@
     </div>
   </footer>
 
-  <!-- ===================== SCRIPT: LANGUAGE + MENU ===================== -->
+  <!-- ===================== SCRIPT: MENU ===================== -->
   <script>
-    const I18N = {
-      en: {
-        'meta.title': 'L24 Global — Strategic Video Production · Gainesville, FL',
-        'nav.work': 'Work',
-        'nav.services': 'Services',
-        'nav.about': 'About',
-        'nav.contact': 'Contact',
-        'hero.eyebrow': 'Gainesville · Florida',
-        'hero.headline': 'Strategic Video Production & Creative Positioning for Growing Businesses.',
-        'hero.sub': 'L24 Global transforms strong local brands, spaces, and services into clear, high-impact visuals designed to elevate perception and attract better clients.',
-        'hero.cta': 'Schedule a 10-Min Chat',
-        'hero.secondary': 'View Selected Work',
-        'cred.1': 'Visual Production & Direction since 2013',
-        'cred.2': 'Digital Marketing — The Wharton School (UPenn)',
-        'cred.3': 'Institutional Credits: The Kennedy Center, Art Museum of the Americas & Cade Museum',
-        'work.title': 'Selected Work',
-        'work.intro': 'A look at how visual storytelling, pacing, and clear direction elevate real businesses, institutions, and spaces.',
-        'work.placeholder': 'Video',
-        // PLACEHOLDER: video titles & category labels (EN)
-        'work.v1.title': 'Enso — Brand Film',
-        'work.v1.meta': 'Beauty & Wellness · Jonesville, FL',
-        'work.v1.desc': 'Designed around the full client journey—from the first touch of the door to the final brushstroke. Widescreen framing, soft natural light, and macro details elevate everyday services into visible craft, while candid lounge moments strategically reposition Enso from a routine appointment to a calm, social retreat.',
-        'work.v2.title': 'Mi Apá — 26-Second Brand Spot',
-        'work.v2.meta': 'Latin Café · Gainesville, FL',
-        'work.v2.desc': 'A tight 26-second spot tracking a single cup from espresso pull to customer’s hand. Macro extraction shots, an overhead milk pour, and a shallow-focus handoff across the café weave the brand into the cup, the uniform, and the room—repositioning Mi Apá from a quick stop to a craft-driven Latin café.',
-        'work.v3.title': 'US Hwy 19 & Main St — Commercial Property Film (90s)',
-        'work.v3.meta': 'Commercial Real Estate · Aerial',
-        'work.v3.desc': 'A 90-second drone-led film for a 0.66-acre commercial site at US Hwy 19 and Main St (SR 580). Aerial orbits, clean on-screen data callouts, and location pins reframe a standard retail property as a compelling investment case—highlighting frontage, traffic counts, area demographics, and nearby anchors like Lowe’s and BJ’s—so the site sells its value before a buyer ever steps on-site.',
-        'services.title': 'How L24 Global Helps',
-        'services.intro': 'Every project starts with business clarity—combining cinematic execution with sharp marketing structure.',
-        'services.s1.title': 'Brand & Commercial Video',
-        'services.s1.body': 'High-end promotional and brand films for websites, properties, and campaigns. Built to communicate authority, craft, and trust from the very first second.',
-        'services.s2.title': 'Strategic Short-Form Content',
-        'services.s2.body': 'Ongoing packages of Reels, Shorts, and vertical video engineered with commercial intent—not just aesthetic clips, but structured content that captures attention and drives inquiries.',
-        'services.s3.title': 'Visual & Marketing Positioning',
-        'services.s3.body': "Creative diagnosis, messaging structure, and business presentation optimization. L24 Global identifies where a brand's current visuals or offer lose traction and translates its real value into a simple story that converts.",
-        'about.portrait': 'Founder portrait',
-        'about.title': 'About L24 Global',
-        'about.body': "Founded by Jorge Lavoy, L24 Global brings together a rare blend of artistic mastery and commercial strategy. Trained in music (Manuel Saumell) and theater (ENA) in Havana, and certified in Digital Marketing by The Wharton School (UPenn), Jorge has over a decade of experience directing audiovisual work for institutions such as the Kennedy Center, the Art Museum of the Americas, and Gainesville's Cade Museum. That background in rhythm, performance, and business allows L24 Global to translate what makes a company great into sharp, high-converting visuals.",
-        'contact.title': 'Start a Conversation',
-        'contact.copy': 'Have a business, space, or project that deserves stronger visual positioning? Schedule a brief 10-minute conversation directly with Jorge to explore practical ideas.',
-        'contact.call': 'Call',
-        'contact.text': 'Text',
-        'contact.email': 'Email L24 Global',
-        'footer': '© 2026 L24 Global · Gainesville, Florida. All rights reserved.'
-      },
-      es: {
-        'meta.title': 'L24 Global — Producción de Video Estratégico · Gainesville, FL',
-        'nav.work': 'Trabajo',
-        'nav.services': 'Servicios',
-        'nav.about': 'Nosotros',
-        'nav.contact': 'Contacto',
-        'hero.eyebrow': 'Gainesville · Florida',
-        'hero.headline': 'Producción de Video Estratégico y Posicionamiento Creativo para Negocios.',
-        'hero.sub': 'L24 Global transforma marcas, espacios y servicios en piezas visuales claras y de alto impacto, diseñadas para elevar la percepción de negocio y atraer mejores clientes.',
-        'hero.cta': 'Agendar charla de 10 min',
-        'hero.secondary': 'Ver Trabajo Seleccionado',
-        'cred.1': 'Dirección y Producción Audiovisual desde 2013',
-        'cred.2': 'Marketing Digital — The Wharton School (UPenn)',
-        'cred.3': 'Créditos Institucionales: The Kennedy Center, Art Museum of the Americas y Cade Museum',
-        'work.title': 'Trabajo Seleccionado',
-        'work.intro': 'Una muestra de cómo la narrativa visual, el ritmo y la dirección estratégica elevan negocios, instituciones y espacios reales.',
-        'work.placeholder': 'Video',
-        // PLACEHOLDER: video titles & category labels (ES)
-        'work.v1.title': 'Enso — Brand Film',
-        'work.v1.meta': 'Belleza y Bienestar · Jonesville, FL',
-        'work.v1.desc': 'Una pieza diseñada en torno al recorrido completo del cliente: desde el primer contacto con la puerta hasta la última pincelada. El encuadre panorámico, la luz natural suave y los detalles macro elevan cada servicio a un oficio visible, mientras que los momentos espontáneos en el lounge reposicionan a Enso: de una cita rutinaria a un refugio tranquilo y social.',
-        'work.v2.title': 'Mi Apá — Spot de Marca (26s)',
-        'work.v2.meta': 'Café Latino · Gainesville, FL',
-        'work.v2.desc': 'Un spot ágil de 26 segundos que sigue el recorrido de una sola taza, desde la extracción del espresso hasta las manos del cliente. Las tomas macro de la extracción, un plano cenital del vertido de leche y una entrega con foco selectivo integran la marca en la taza, el uniforme y el espacio, y reposicionan a Mi Apá: de una parada rápida a un café latino con oficio.',
-        'work.v3.title': 'US Hwy 19 y Main St — Video Inmobiliario Comercial (90s)',
-        'work.v3.meta': 'Bienes Raíces Comerciales · Aéreo',
-        'work.v3.desc': 'Un video inmobiliario de 90 segundos, liderado por tomas con dron, para una propiedad comercial de 0.66 acres en US Hwy 19 y Main St (SR 580). Las órbitas aéreas, los datos limpios en pantalla y los marcadores de ubicación transforman una propiedad comercial convencional en un caso de inversión sólido —destacando frente comercial, flujo vehicular, demografía de la zona y comercios ancla cercanos como Lowe’s y BJ’s—, logrando que el activo venda su valor antes de la primera visita.',
-        'services.title': 'Cómo ayuda L24 Global',
-        'services.intro': 'Cada proyecto comienza con claridad comercial, combinando ejecución cinematográfica con una estructura precisa de marketing.',
-        'services.s1.title': 'Video Comercial y de Marca',
-        'services.s1.body': 'Piezas promocionales y de marca de alto nivel para sitios web, propiedades y campañas. Diseñadas para comunicar autoridad, calidad y confianza desde el primer segundo.',
-        'services.s2.title': 'Contenido Corto Estratégico',
-        'services.s2.body': 'Paquetes continuos de Reels, Shorts y video vertical diseñados con intención comercial: no solo tomas estéticas, sino contenido estructurado que capta atención y genera clientes.',
-        'services.s3.title': 'Posicionamiento Visual y de Marketing',
-        'services.s3.body': 'Diagnóstico creativo, estructura de mensaje y optimización de la presentación comercial. L24 Global identifica dónde pierde fuerza la imagen o la oferta actual de un negocio y traduce su valor real en una historia simple que convierte.',
-        'about.portrait': 'Retrato del fundador',
-        'about.title': 'Sobre L24 Global',
-        'about.body': "Fundado por Jorge Lavoy, L24 Global une una combinación poco común de maestría artística y estrategia comercial. Formado en música (Escuela Manuel Saumell) y teatro (ENA) en La Habana, y certificado en Marketing Digital por The Wharton School (UPenn), Jorge cuenta con más de una década dirigiendo producción audiovisual para instituciones como el Kennedy Center, el Art Museum of the Americas y el Cade Museum en Gainesville. Esa base en ritmo, narrativa y negocios permite a L24 Global traducir el verdadero valor de cada empresa en piezas visuales claras y de alto impacto.",
-        'contact.title': 'Iniciar una Conversación',
-        'contact.copy': '¿Tienes un negocio, espacio o proyecto que merece un posicionamiento visual más sólido? Agenda una breve conversación de 10 minutos directamente con Jorge para explorar ideas prácticas.',
-        'contact.call': 'Llamar',
-        'contact.text': 'Mensaje',
-        'contact.email': 'Enviar Correo',
-        'footer': '© 2026 L24 Global · Gainesville, Florida. Todos los derechos reservados.'
-      }
-    };
-
-    function setLang(lang) {
-      const dict = I18N[lang] || I18N.en;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.documentElement.lang = lang;
-      document.title = dict['meta.title'];
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        const active = btn.dataset.lang === lang;
-        btn.setAttribute('aria-pressed', active);
-        btn.classList.toggle('text-ink', active);
-        btn.classList.toggle('text-muted/60', !active);
-      });
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-    }
-
-    document.querySelectorAll('.lang-btn').forEach(btn =>
-      btn.addEventListener('click', () => setLang(btn.dataset.lang))
-    );
-
-    // Default English; remember the visitor's last choice
-    let saved = 'en';
-    try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
-    if (saved !== 'en') setLang(saved);
-
     // Mobile menu
     const menuBtn = document.getElementById('menu-btn');
     const menu = document.getElementById('mobile-menu');
