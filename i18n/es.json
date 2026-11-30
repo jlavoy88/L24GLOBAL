@@ -37,7 +37,7 @@
   "services.s3.body": "Diagnóstico creativo, estructura de mensaje y optimización de la presentación comercial. L24 Global identifica dónde pierde fuerza la imagen o la oferta actual de un negocio y traduce su valor real en una historia simple que convierte.",
   "about.portrait": "Retrato del fundador",
   "about.title": "Sobre L24 Global",
-  "about.body": "Fundado por Jorge Lavoy, L24 Global une una combinación poco común de maestría artística y estrategia comercial. Formado en música (Escuela Manuel Saumell) y teatro (ENA) en La Habana, y certificado en Marketing Digital por The Wharton School (UPenn), Jorge cuenta con más de una década dirigiendo producción audiovisual para instituciones como el Kennedy Center, el Art Museum of the Americas y el Cade Museum en Gainesville. Esa base en ritmo, narrativa y negocios permite a L24 Global traducir el verdadero valor de cada empresa en piezas visuales claras y de alto impacto.",
+  "about.body": "Fundado por Jorge Lavoy, L24 Global une una combinación poco común de maestría artística y estrategia comercial. Formado en música (Escuela Manuel Saumell) y teatro (ENA) en La Habana, y certificado en Marketing Digital por The Wharton School (UPenn), Jorge cuenta con más de una década dirigiendo producción audiovisual para instituciones como el Kennedy Center, el Art Museum of the Americas y el Cade Museum en Gainesville. Su making-of de \"Que Nadie Sepa Que Estás Aquí\", de Gretell Barreiro, fue nominado a Mejor Making Of en los Premios Lucas 2014. Esa base en ritmo, narrativa y negocios permite a L24 Global traducir el verdadero valor de cada empresa en piezas visuales claras y de alto impacto.",
   "contact.title": "Iniciar una Conversación",
   "contact.copy": "¿Tienes un negocio, espacio o proyecto que merece un posicionamiento visual más sólido? Agenda una breve conversación de 10 minutos directamente con Jorge para explorar ideas prácticas.",
   "contact.call": "Llamar",
@@ -52,5 +52,10 @@
   "work.v4.title": "Alain Pérez — Making Of \"El Ciego Sin Bastón\"",
   "work.v4.meta": "Videoclip · Detrás de Cámaras",
   "work.v4.desc": "Detrás de cámaras del videoclip de \"El Ciego Sin Bastón\", el sencillo del músico cubano Alain Pérez, con la participación especial del actor Jorge Perugorría. Dirigido y editado por Jorge Lavoy bajo Lucky Frame Productions, el nombre original de L24 Global.",
-  "work.v4.link": "Ver proyecto →"
+  "work.v4.link": "Ver proyecto →",
+  "cred.4": "Nominado a Mejor Making Of — Premios Lucas 2014",
+  "work.v5.title": "Gretell Barreiro — Making Of \"Que Nadie Sepa Que Estás Aquí\"",
+  "work.v5.meta": "Videoclip · Detrás de Cámaras · Nominado Premios Lucas 2014",
+  "work.v5.desc": "Dirigido por Jorge Lavoy bajo Lucky Frame Productions y nominado a Mejor Making Of en los Premios Lucas 2014, los premios nacionales del videoclip cubano. Una entrevista con Gretell y la construcción de una enorme telaraña de cuerdas en el escenario.",
+  "work.v5.link": "Ver proyecto →"
 }
